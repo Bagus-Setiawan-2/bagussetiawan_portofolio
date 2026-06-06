@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bagus Setiawan - Portfolio Tenaga Vokasi Farmasi</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Scroll Reveal -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        body.light-mode {
+            background-color: #f0fdf4;
+            color: #064e3b;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        
+        .light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Profile Border Animation */
+        .profile-border {
+            position: relative;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, #10b981, #059669, #34d399, #10b981);
+            background-size: 300%;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        /* Progress Bar Animation */
+        .progress-bar {
+            transition: width 1s ease-in-out;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 5px;
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Button Hover Effects */
+        .btn-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-hover:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #10b981;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Testimonial Carousel */
+        .testimonial-slide {
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .cursor {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Project Card Hover */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Skill Progress Bar Container */
+        .skill-progress {
+            transition: width 1s ease-out;
+        }
+        
+        /* Farmasi Theme Colors */
+        .bg-farmasi {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .text-farmasi {
+            color: #10b981;
+        }
+        
+        .border-farmasi {
+            border-color: #10b981;
+        }
+        
+        .btn-farmasi {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .btn-farmasi:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-40 glass-card shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                    Bagus Setiawan
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-emerald-600 transition">Home</a>
+                    <a href="#about" class="hover:text-emerald-600 transition">About</a>
+                    <a href="#experience" class="hover:text-emerald-600 transition">Experience</a>
+                    <a href="#projects" class="hover:text-emerald-600 transition">Projects</a>
+                    <a href="#skills" class="hover:text-emerald-600 transition">Skills</a>
+                    <a href="#education" class="hover:text-emerald-600 transition">Education</a>
+                    <a href="#certificates" class="hover:text-emerald-600 transition">Sertifikat</a>
+                    <a href="#designs" class="hover:text-emerald-600 transition">Desain</a>
+                    <a href="#testimonials" class="hover:text-emerald-600 transition">Testimonials</a>
+                    <a href="#contact" class="hover:text-emerald-600 transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-64 h-full glass-card z-50 p-6">
+            <button id="closeMobileMenu" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <div class="flex flex-col space-y-4 mt-8">
+                <a href="#home" class="hover:text-emerald-600 transition py-2">Home</a>
+                <a href="#about" class="hover:text-emerald-600 transition py-2">About</a>
+                <a href="#experience" class="hover:text-emerald-600 transition py-2">Experience</a>
+                <a href="#projects" class="hover:text-emerald-600 transition py-2">Projects</a>
+                <a href="#skills" class="hover:text-emerald-600 transition py-2">Skills</a>
+                <a href="#education" class="hover:text-emerald-600 transition py-2">Education</a>
+                <a href="#certificates" class="hover:text-emerald-600 transition py-2">Sertifikat</a>
+                <a href="#designs" class="hover:text-emerald-600 transition py-2">Desain</a>
+                <a href="#testimonials" class="hover:text-emerald-600 transition py-2">Testimonials</a>
+                <a href="#contact" class="hover:text-emerald-600 transition py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center px-4 py-20">
+            <div class="container mx-auto text-center" data-aos="fade-up">
+                <div class="profile-border inline-block mb-6">
+                    <img id="profileImage" src="" alt="Profile" class="w-32 h-32 rounded-full object-cover" style="background: #064e3b;">
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Bagus Setiawan</h1>
+                <div class="text-xl md:text-2xl text-emerald-600 dark:text-emerald-400 mb-6">
+                    <span id="typingText"></span>
+                    <span class="cursor">|</span>
+                </div>
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button id="downloadCV" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg hover:from-emerald-700 hover:to-teal-700 transition btn-hover">
+                        <i class="fas fa-download mr-2"></i>Download CV & Portfolio
+                    </button>
+                    <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 border-2 border-emerald-600 text-emerald-600 rounded-lg hover:bg-emerald-600 hover:text-white transition">
+                        <i class="fas fa-envelope mr-2"></i>Hubungi Saya
+                    </button>
+                </div>
+                <div id="socialLinks" class="flex justify-center space-x-4"></div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Tentang Saya</h2>
+                <div class="glass-card p-8" data-aos="fade-right">
+                    <p id="bio" class="text-lg mb-6 leading-relaxed"></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><i class="fas fa-envelope text-emerald-600 mr-2"></i> <span id="email"></span></div>
+                        <div><i class="fas fa-phone text-emerald-600 mr-2"></i> <span id="phone"></span></div>
+                        <div><i class="fas fa-map-marker-alt text-emerald-600 mr-2"></i> <span id="address"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 px-4 bg-opacity-50">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Pengalaman Kerja</h2>
+                <div id="experienceList" class="space-y-6"></div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Proyek & Portfolio</h2>
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 px-4 bg-opacity-50">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Keterampilan</h2>
+                <div id="skillTabs" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+                <div id="skillsList" class="space-y-6"></div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="py-20 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Pendidikan</h2>
+                <div id="educationList" class="space-y-6"></div>
+            </div>
+        </section>
+        
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-20 px-4 bg-opacity-50">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Sertifikat & Penghargaan</h2>
+                <div id="certificatesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+        
+        <!-- Designs Section -->
+        <section id="designs" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Hasil Desain & Editing</h2>
+                <div id="designsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 px-4 bg-opacity-50">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Testimoni</h2>
+                <div id="testimonialCarousel" class="relative overflow-hidden">
+                    <div id="testimonialSlides" class="flex transition-transform duration-500"></div>
+                    <button id="prevTestimonial" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-emerald-600 text-white p-2 rounded-full">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="nextTestimonial" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-emerald-600 text-white p-2 rounded-full">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12" data-aos="fade-up">Hubungi Saya</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass-card p-8" data-aos="fade-right">
+                        <form id="contactForm">
+                            <div class="mb-4">
+                                <input type="text" id="contactName" placeholder="Nama Anda" required class="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600">
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" id="contactEmail" placeholder="Email Anda" required class="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600">
+                            </div>
+                            <div class="mb-4">
+                                <textarea id="contactMessage" rows="5" placeholder="Pesan Anda" required class="w-full px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600"></textarea>
+                            </div>
+                            <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg hover:from-emerald-700 hover:to-teal-700 transition">
+                                <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                    <div class="glass-card p-8" data-aos="fade-left">
+                        <iframe id="googleMap" class="w-full h-64 rounded-lg mb-4" frameborder="0" style="border:0" allowfullscreen></iframe>
+                        <button onclick="window.open('https://wa.me/6281234567890','_blank')" class="w-full mb-2 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                        </button>
+                        <button onclick="window.location.href='mailto:bagus.setiawan@farmasi.com'" class="w-full px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            <i class="fas fa-envelope mr-2"></i>Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-gray-200 dark:border-gray-800">
+        <p>&copy; 2026 Bagus Setiawan - Tenaga Vokasi Farmasi. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Global Variables
+        let currentData = {
+            profile: {},
+            experiences: [],
+            projects: [],
+            skills: [],
+            educations: [],
+            testimonials: [],
+            socials: [],
+            certificates: [],
+            designs: []
+        };
+        let currentProjectFilter = 'all';
+        let currentSkillCategory = 'all';
+        let currentTestimonialIndex = 0;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+            
+            loadAllData();
+            setupEventListeners();
+            setupTheme();
+        });
+        
+        // Load All Data from Server
+        function loadAllData() {
+            showLoading(true);
+            google.script.run.withSuccessHandler(function(data) {
+                currentData = data;
+                renderAllSections();
+                showLoading(false);
+            }).withFailureHandler(function(error) {
+                console.error(error);
+                Swal.fire('Error', 'Gagal memuat data: ' + error.message, 'error');
+                showLoading(false);
+            }).getAllData();
+        }
+        
+        // Render All Sections
+        function renderAllSections() {
+            renderProfile();
+            renderExperiences();
+            renderProjects();
+            renderSkills();
+            renderEducations();
+            renderTestimonials();
+            renderSocials();
+            renderCertificates();
+            renderDesigns();
+            renderSkillTabs();
+            startTypingEffect();
+        }
+        
+        // Render Profile
+        function renderProfile() {
+            if (currentData.profile) {
+                document.getElementById('profileImage').src = currentData.profile.FotoURL || 'https://via.placeholder.com/128';
+                document.getElementById('bio').innerText = currentData.profile.Bio || 'Tenaga Vokasi Farmasi dengan pengalaman di bidang farmasi industri, desain kemasan obat, dan pengelolaan apotek.';
+                document.getElementById('email').innerText = currentData.profile.Email || 'bagus.setiawan@farmasi.com';
+                document.getElementById('phone').innerText = currentData.profile.NoHP || '+62 812 3456 7890';
+                document.getElementById('address').innerText = currentData.profile.Alamat || 'Yogyakarta, Indonesia';
+            }
+        }
+        
+        // Render Experiences
+        function renderExperiences() {
+            const container = document.getElementById('experienceList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            if (currentData.experiences && currentData.experiences.length > 0) {
+                currentData.experiences.forEach(exp => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card p-6 hover:scale-105 transition-transform duration-300';
+                    card.innerHTML = `
+                        <div class="flex items-start mb-4">
+                            <i class="${exp.Icon || 'fas fa-briefcase'} text-emerald-600 text-2xl mr-4"></i>
+                            <div>
+                                <span class="text-sm text-emerald-600">${exp.Tahun || ''}</span>
+                                <h3 class="text-xl font-bold mt-1">${exp.Posisi || ''}</h3>
+                                <p class="text-gray-600 dark:text-gray-400">${exp.Perusahaan || ''}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 ml-12">${exp.Deskripsi || ''}</p>
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                container.innerHTML = '<p class="text-center text-gray-500">Belum ada data pengalaman.</p>';
+            }
+        }
+        
+        // Render Projects
+        function renderProjects() {
+            const container = document.getElementById('projectsGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            if (currentData.projects.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 col-span-3">Belum ada proyek.</p>';
+                return;
+            }
+            
+            currentData.projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'glass-card overflow-hidden project-card';
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-48">
+                        <img src="${project.GambarURL || 'https://via.placeholder.com/400x300'}" alt="${project.NamaProyek}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-70 transition-all duration-300 flex items-center justify-center opacity-0 hover:opacity-100">
+                            <div class="flex space-x-2">
+                                ${project.LinkDemo && project.LinkDemo !== '#' ? `<a href="${project.LinkDemo}" target="_blank" class="bg-emerald-600 text-white p-2 rounded-full"><i class="fas fa-external-link-alt"></i></a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${project.NamaProyek}</h3>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            ${project.Teknologi ? project.Teknologi.split(',').map(tech => `<span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-300 text-xs rounded-full">${tech.trim()}</span>`).join('') : ''}
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">${project.Deskripsi}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Render Skills
+        function renderSkills() {
+            const container = document.getElementById('skillsList');
+            if (!container) return;
+            
+            let filteredSkills = currentData.skills;
+            if (currentSkillCategory !== 'all') {
+                filteredSkills = currentData.skills.filter(s => s.Kategori === currentSkillCategory);
+            }
+            
+            if (filteredSkills.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Belum ada data skill.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            filteredSkills.forEach(skill => {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'mb-4';
+                skillDiv.innerHTML = `
+                    <div class="flex justify-between mb-2">
+                        <span><i class="${skill.IconClass || 'fas fa-code'} mr-2 text-emerald-600"></i>${skill.SkillName}</span>
+                        <span>${skill.Level}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+                        <div class="skill-progress bg-gradient-to-r from-emerald-600 to-teal-600 h-3 rounded-full" data-level="${skill.Level}" style="width: 0%"></div>
+                    </div>
+                `;
+                container.appendChild(skillDiv);
+            });
+            
+            // Animate progress bars
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBar = entry.target.querySelector('.skill-progress');
+                        if (progressBar) {
+                            const level = progressBar.getAttribute('data-level');
+                            progressBar.style.width = level + '%';
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            document.querySelectorAll('#skillsList .mb-4').forEach(el => observer.observe(el));
+        }
+        
+        function renderSkillTabs() {
+            const container = document.getElementById('skillTabs');
+            if (!container) return;
+            
+            const categories = new Set(['all']);
+            currentData.skills.forEach(skill => {
+                if (skill.Kategori) categories.add(skill.Kategori);
+            });
+            
+            let html = '';
+            categories.forEach(cat => {
+                html += `<button onclick="filterSkills('${cat}')" class="px-4 py-2 rounded-lg ${currentSkillCategory === cat ? 'bg-emerald-600 text-white' : 'bg-gray-200 dark:bg-gray-700'} transition">${cat === 'all' ? 'Semua' : cat}</button>`;
+            });
+            container.innerHTML = html;
+        }
+        
+        function filterSkills(category) {
+            currentSkillCategory = category;
+            renderSkills();
+            renderSkillTabs();
+        }
+        
+        // Render Educations
+        function renderEducations() {
+            const container = document.getElementById('educationList');
+            if (!container) return;
+            
+            if (currentData.educations.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Belum ada data pendidikan.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            currentData.educations.forEach(edu => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 hover:shadow-xl transition';
+                card.innerHTML = `
+                    <div class="flex items-start">
+                        <i class="fas fa-graduation-cap text-emerald-600 text-2xl mr-4"></i>
+                        <div>
+                            <span class="text-emerald-600 font-semibold">${edu.Tahun}</span>
+                            <h3 class="text-xl font-bold mt-1">${edu.Gelar}</h3>
+                            <p class="text-gray-600 dark:text-gray-400">${edu.Institusi}</p>
+                            <p class="mt-2">${edu.Deskripsi}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Render Certificates
+        function renderCertificates() {
+            const container = document.getElementById('certificatesList');
+            if (!container) return;
+            
+            if (currentData.certificates.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 col-span-3">Belum ada data sertifikat.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            currentData.certificates.forEach(cert => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 hover:shadow-xl transition cursor-pointer';
+                card.onclick = () => {
+                    if (cert.LinkFile) {
+                        window.open(cert.LinkFile, '_blank');
+                    } else {
+                        Swal.fire('Info', 'Link sertifikat belum tersedia', 'info');
+                    }
+                };
+                card.innerHTML = `
+                    <div class="text-center">
+                        <i class="${cert.IconClass || 'fas fa-certificate'} text-5xl text-emerald-600 mb-4"></i>
+                        <h3 class="text-lg font-bold mb-2">${cert.NamaSertifikat}</h3>
+                        <p class="text-gray-600 dark:text-gray-400">${cert.Penerbit}</p>
+                        <p class="text-sm text-emerald-600 mt-2">${cert.Tahun}</p>
+                        <button class="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm">Lihat Sertifikat</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Render Designs
+        function renderDesigns() {
+            const container = document.getElementById('designsGrid');
+            if (!container) return;
+            
+            if (currentData.designs.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 col-span-3">Belum ada data desain.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            currentData.designs.forEach(design => {
+                const card = document.createElement('div');
+                card.className = 'glass-card overflow-hidden project-card cursor-pointer';
+                card.onclick = () => {
+                    if (design.LinkGambar) {
+                        Swal.fire({
+                            title: design.NamaDesain,
+                            imageUrl: design.LinkGambar,
+                            imageWidth: '100%',
+                            imageAlt: design.NamaDesain,
+                            html: `<p class="mt-4">${design.Deskripsi || ''}</p><p class="text-sm text-gray-500 mt-2">Jenis: ${design.JenisDesain} | Tahun: ${design.Tahun}</p>`,
+                            confirmButtonColor: '#10b981'
+                        });
+                    } else {
+                        Swal.fire('Info', 'Gambar belum tersedia', 'info');
+                    }
+                };
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-48">
+                        <img src="${design.LinkGambar || 'https://via.placeholder.com/400x300'}" alt="${design.NamaDesain}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${design.NamaDesain}</h3>
+                        <p class="text-sm text-emerald-600 mb-2">${design.JenisDesain} | ${design.Tahun}</p>
+                        <p class="text-gray-600 dark:text-gray-400">${design.Deskripsi || ''}</p>
+                        <button class="mt-3 text-emerald-600 hover:text-emerald-700">Klik untuk Lihat Detail <i class="fas fa-arrow-right ml-1"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Render Testimonials
+        function renderTestimonials() {
+            const container = document.getElementById('testimonialSlides');
+            if (!container) return;
+            
+            if (currentData.testimonials.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 p-8">Belum ada testimoni.</div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            currentData.testimonials.forEach((testimonial) => {
+                const slide = document.createElement('div');
+                slide.className = 'testimonial-slide flex-shrink-0 w-full p-6';
+                slide.innerHTML = `
+                    <div class="glass-card p-8 text-center">
+                        <img src="${testimonial.FotoURL || 'https://via.placeholder.com/80'}" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover">
+                        <div class="flex justify-center mb-3">
+                            ${Array(5).fill().map((_, i) => `<i class="fas fa-star ${i < testimonial.Rating ? 'text-yellow-400' : 'text-gray-300'} text-lg"></i>`).join('')}
+                        </div>
+                        <p class="text-lg italic mb-4">"${testimonial.Ulasan}"</p>
+                        <h4 class="font-bold text-xl">${testimonial.Nama}</h4>
+                        <p class="text-gray-600 dark:text-gray-400">${testimonial.Posisi}</p>
+                    </div>
+                `;
+                container.appendChild(slide);
+            });
+            updateTestimonialCarousel();
+        }
+        
+        function updateTestimonialCarousel() {
+            const container = document.getElementById('testimonialSlides');
+            if (container && container.children.length > 0) {
+                container.style.transform = `translateX(-${currentTestimonialIndex * 100}%)`;
+            }
+        }
+        
+        // Render Socials
+        function renderSocials() {
+            const container = document.getElementById('socialLinks');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            if (currentData.socials && currentData.socials.length > 0) {
+                currentData.socials.forEach(social => {
+                    const link = document.createElement('a');
+                    link.href = social.URL;
+                    link.target = '_blank';
+                    link.className = 'text-2xl hover:text-emerald-600 transition transform hover:scale-110 inline-block mx-2';
+                    link.innerHTML = `<i class="${social.IconClass}"></i>`;
+                    container.appendChild(link);
+                });
+            }
+        }
+        
+        // Typing Effect
+        function startTypingEffect() {
+            const titleJob = currentData.profile.TitleJob || 'Tenaga Vokasi Farmasi, Farmasi Industri, Desain Kemasan Obat, Pengelolaan Apotek';
+            const titles = titleJob.split(',');
+            let index = 0;
+            let charIndex = 0;
+            const typingElement = document.getElementById('typingText');
+            if (!typingElement) return;
+            
+            function type() {
+                if (charIndex < titles[index].length) {
+                    typingElement.textContent += titles[index].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 100);
+                } else {
+                    setTimeout(erase, 2000);
+                }
+            }
+            
+            function erase() {
+                if (charIndex > 0) {
+                    typingElement.textContent = titles[index].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, 50);
+                } else {
+                    index = (index + 1) % titles.length;
+                    setTimeout(type, 500);
+                }
+            }
+            
+            type();
+        }
+        
+        // Contact Form
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const pesan = document.getElementById('contactMessage').value;
+            
+            if (!nama || !email || !pesan) {
+                Swal.fire('Error', 'Semua field harus diisi!', 'error');
+                return;
+            }
+            
+            showLoading(true);
+            google.script.run.withSuccessHandler(function() {
+                Swal.fire('Terima kasih!', 'Pesan Anda telah terkirim', 'success');
+                document.getElementById('contactForm').reset();
+                showLoading(false);
+            }).withFailureHandler(function(error) {
+                Swal.fire('Error', 'Gagal mengirim pesan: ' + error.message, 'error');
+                showLoading(false);
+            }).saveContactMessage(nama, email, pesan);
+        });
+        
+        // Event Listeners
+        function setupEventListeners() {
+            document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('open');
+            });
+            document.getElementById('closeMobileMenu')?.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('open');
+            });
+            document.getElementById('prevTestimonial')?.addEventListener('click', () => {
+                if (currentTestimonialIndex > 0) {
+                    currentTestimonialIndex--;
+                    updateTestimonialCarousel();
+                }
+            });
+            document.getElementById('nextTestimonial')?.addEventListener('click', () => {
+                if (currentTestimonialIndex < currentData.testimonials.length - 1) {
+                    currentTestimonialIndex++;
+                    updateTestimonialCarousel();
+                }
+            });
+            
+            // Download CV - Opens Google Drive Folder
+            document.getElementById('downloadCV')?.addEventListener('click', () => {
+                const cvFolderUrl = 'https://drive.google.com/drive/folders/1fvqM4Zc0okKnQ0ThTPpIIrYeeaiH_uRk';
+                window.open(cvFolderUrl, '_blank');
+                
+                // Optional: Show notification
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Membuka Folder CV',
+                    text: 'Silakan download file CV dan portfolio Anda dari folder Google Drive',
+                    confirmButtonColor: '#10b981',
+                    timer: 3000
+                });
+            });
+        }
+        
+        function setupTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.body.classList.remove('light-mode');
+                const moonIcon = document.querySelector('#themeToggle i');
+                if (moonIcon) {
+                    moonIcon.classList.remove('fa-moon');
+                    moonIcon.classList.add('fa-sun');
+                }
+            } else {
+                document.body.classList.add('light-mode');
+                document.body.classList.remove('dark-mode');
+            }
+        }
+        
+        function toggleTheme() {
+            if (document.body.classList.contains('dark-mode')) {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+                const themeIcon = document.querySelector('#themeToggle i');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                const themeIcon = document.querySelector('#themeToggle i');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+        }
+        
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                if (show) overlay.classList.remove('hidden');
+                else overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
